@@ -1,0 +1,32 @@
+{% extends "layout/base.html" %}
+{% load static %}
+
+{% block 'title' %} Delete Gender {% endblock 'title' %}
+
+{% block 'content' %}
+
+{% include "include/Sidebar.html" %}
+{% include "include/ToastMessage.html" %}
+
+<div class="max-w-md mx-auto mt-10 bg-gray-800 p-6 rounded-lg shadow-lg">
+
+    <form action="/gender/delete/{{ gender.gender_id }}" method="post">
+        {% csrf_token %}
+
+        <p class="text-white mb-4">
+            Are you sure you want to delete:
+            <strong>{{ gender.gender }}</strong>?
+        </p>
+
+        <button type="submit"
+            class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 transition">
+            Delete Gender
+        </button>
+
+    </form>
+
+</div>
+
+<script src="{% static 'js/auto_hide_toast.js' %}"></script>
+
+{% endblock 'content' %}

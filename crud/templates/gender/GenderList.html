@@ -1,0 +1,79 @@
+{% extends "layout/base.html" %}
+{% load static %}
+
+{% block 'title' %} Gender List Page {% endblock 'title' %}
+
+{% block 'content' %}
+
+{% include "include/Sidebar.html" %}
+{% include "include/ToastMessage.html" %}
+
+<div class="ml-64 pt-20 px-6">
+
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-white">Gender List</h1>
+
+        <a href="/gender/add"
+           class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition">
+            + Add Gender
+        </a>
+    </div>
+
+    <div class="bg-gray-800 rounded-lg shadow-lg overflow-hidden">
+
+        <table class="w-full text-left text-sm text-gray-300">
+
+            <thead class="bg-gray-900 text-gray-400 uppercase text-xs">
+                <tr>
+                    <th class="p-4">ID</th>
+                    <th class="p-4">Gender</th>
+                    <th class="p-4 text-right">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for gender in genders %}
+                <tr class="border-b border-gray-700 hover:bg-gray-700 transition">
+
+                    <td class="p-4">
+                        {{ gender.pk }}
+                    </td>
+
+                    <td class="p-4">
+                        {{ gender.gender }}
+                    </td>
+
+                    <td class="p-4 text-right space-x-3">
+
+                        <a href="/gender/edit/{{ gender.pk}}"
+                           class="bg-yellow-600 px-3 py-2.5 font-medium text-sm text-white rounded-lg hover:text-yellow-700 hover:outline-none">
+                            Edit
+                        </a>
+
+                        <a href="/gender/delete/{{ gender.pk }}"
+                           class="bg-green-600 px-3 py-2.5 font-medium text-sm text-white rounded-lg hover:text-yellow-700 hover:outline-none">
+                            Delete
+                        </a>
+                        </a>
+
+                    </td>
+
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="p-6 text-center text-gray-400">
+                        No genders found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="{% static 'js/auto_hide_toast.js' %}"></script>
+
+{% endblock 'content' %}
