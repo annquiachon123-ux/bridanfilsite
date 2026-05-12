@@ -10,6 +10,28 @@
 
 <div class="ml-64 pt-20 px-6">
 
+ <div class="mb-6">
+    <form method="GET" action="/user/list" class="flex gap-2">
+        <input 
+            type="text" 
+            name="search" 
+            value="{{ query }}" 
+            placeholder="Search by name, username or email..." 
+            class="w-full md:w-1/3 bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 p-2.5"
+        >
+        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2.5 rounded-lg transition text-sm font-medium">
+            Search
+        </button>
+        {% if query %}
+            <a href="/user/list" class="bg-gray-600 hover:bg-gray-500 text-white px-5 py-2.5 rounded-lg transition text-sm font-medium">
+                Reset
+            </a>
+        {% endif %}
+    </form>
+</div>
+
+<div class="bg-gray-800 rounded-lg shadow-lg overflow-hidden"> 
+
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-2xl font-bold text-white">Users List</h1>
 
@@ -25,6 +47,7 @@
 
             <thead class="bg-gray-900 text-gray-400 uppercase text-xs">
                 <tr>
+                    <th class="p-4">Profile</th>
                     <th class="p-4">Full Name</th>
                     <th class="p-4">Gender</th>
                     <th class="p-4">Birth Date</th>
@@ -38,6 +61,19 @@
             <tbody>
                 {% for user in users %}
                 <tr class="border-b border-gray-700 hover:bg-gray-700 transition">
+
+                    <td class="p-4">
+                        {% if user.profile_picture %}
+                            <img 
+                                src="{{ user.profile_picture.url }}" 
+                                class="w-12 h-12 rounded-full object-cover border border-gray-600"
+        >
+                        {% else %}
+                    <div class="w-12 h-12 rounded-full bg-gray-600 flex items-center justify-center text-white">
+                     N/A
+                    </div>
+                        {% endif %}
+                    </td>
 
                     <td class="p-4">
                         {{ user.full_name }}
@@ -70,7 +106,6 @@
                            class="bg-green-600 px-3 py-2.5 font-medium text-sm text-white rounded-lg hover:text-yellow-700 hover:outline-none">
                             Delete
                         </a>
-                        </a>
 
                     </td>
 
@@ -89,6 +124,38 @@
     </div>
 
 </div>
+
+
+<div class="flex justify-center items-center gap-4 mt-6 text-white">
+
+    {% if users.has_previous %}
+        <a href="?page={{ users.previous_page_number }}{% if query %}&search={{ query }}{% endif %}"
+           class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition">
+            Previous
+        </a>
+    {% else %}
+        <span class="bg-gray-700 text-gray-500 px-4 py-2 rounded-lg cursor-not-allowed">
+            Previous
+        </span>
+    {% endif %}
+
+    <span class="px-4">
+        Page {{ users.number }} of {{ users.paginator.num_pages }}
+    </span>
+
+    {% if users.has_next %}
+        <a href="?page={{ users.next_page_number }}{% if query %}&search={{ query }}{% endif %}"
+           class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg transition">
+            Next
+        </a>
+    {% else %}
+        <span class="bg-gray-700 text-gray-500 px-4 py-2 rounded-lg cursor-not-allowed">
+            Next
+        </span>
+    {% endif %}
+
+</div>
+
 
 <script src="{% static 'js/auto_hide_toast.js' %}"></script>
 

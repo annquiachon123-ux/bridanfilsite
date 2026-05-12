@@ -10,12 +10,11 @@
 
 <div class="ml-0 md:ml-64 pt-24 flex justify-center p-4 md:p-6">
 
-    <div class="w-full max-w-3xl bg-white p-5 md:p-8 rounded-lg shadow-lg">
+    <div class="w-full max-w-3xl bg-white p-5 mt-7 md:p-8 rounded-lg shadow-lg">
 
-        <form action="/user/add" method="post">
+       <form action="/user/add" method="post" enctype="multipart/form-data">
             {% csrf_token %}
 
-            <!-- Full Name -->
             <div class="mb-5">
                 <label class="block mb-2 text-sm font-semibold text-gray-900">
                     Full Name
@@ -24,12 +23,12 @@
                 <input
                     type="text"
                     name="full_name"
+                    required
                     placeholder="Enter full name"
                     class="w-full p-3 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
             </div>
 
-            <!-- Gender -->
             <div class="mb-5">
                 <label class="block mb-2 text-sm font-semibold text-gray-900">
                     Gender
@@ -37,6 +36,7 @@
 
                 <select
                     name="gender"
+                    required
                     class="w-full p-3 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
                     <option selected disabled>Select Gender</option>
@@ -49,7 +49,6 @@
                 </select>
             </div>
 
-            <!-- Birth Date -->
             <div class="mb-5">
                 <label class="block mb-2 text-sm font-semibold text-gray-900">
                     Birth Date
@@ -58,11 +57,11 @@
                 <input
                     type="date"
                     name="birth_date"
+                    required
                     class="w-full p-3 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
             </div>
 
-            <!-- Address -->
             <div class="mb-5">
                 <label class="block mb-2 text-sm font-semibold text-gray-900">
                     Address
@@ -71,12 +70,12 @@
                 <input
                     type="text"
                     name="address"
+                    required
                     placeholder="Enter address"
                     class="w-full p-3 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
             </div>
 
-            <!-- Contact Number -->
             <div class="mb-5">
                 <label class="block mb-2 text-sm font-semibold text-gray-900">
                     Contact Number
@@ -85,12 +84,12 @@
                 <input
                     type="text"
                     name="contact_number"
+                    required
                     placeholder="Enter contact number"
                     class="w-full p-3 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
             </div>
 
-            <!-- Email -->
             <div class="mb-5">
                 <label class="block mb-2 text-sm font-semibold text-gray-900">
                     Email
@@ -104,7 +103,6 @@
                 />
             </div>
 
-            <!-- Username -->
             <div class="mb-5">
                 <label class="block mb-2 text-sm font-semibold text-gray-900">
                     Username
@@ -113,12 +111,12 @@
                 <input
                     type="text"
                     name="username"
+                    required
                     placeholder="Enter username"
                     class="w-full p-3 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
             </div>
 
-            <!-- Password -->
             <div class="mb-5">
                 <label class="block mb-2 text-sm font-semibold text-gray-900">
                     Password
@@ -127,12 +125,12 @@
                 <input
                     type="password"
                     name="password"
+                    required
                     placeholder="Enter password"
                     class="w-full p-3 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
             </div>
 
-            <!-- Confirm Password -->
             <div class="mb-5">
                 <label class="block mb-2 text-sm font-semibold text-gray-900">
                     Confirm Password
@@ -141,12 +139,24 @@
                 <input
                     type="password"
                     name="confirm_password"
+                    required
                     placeholder="Confirm password"
                     class="w-full p-3 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
             </div>
 
-            <!-- Submit Button -->
+            <div class="mb-5">
+            <label class="block mb-2 text-sm font-semibold text-gray-900">
+            Profile Picture
+            </label>
+
+            <input
+            type="file"
+            name="profile_picture"
+            accept="image/*"
+            class="w-full p-3 border border-gray-300 rounded-lg text-gray-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+            </div>
+
             <button
                 type="submit"
                 class="w-full bg-blue-600 hover:bg-blue-700 transition text-white px-6 py-3 rounded-lg font-semibold"

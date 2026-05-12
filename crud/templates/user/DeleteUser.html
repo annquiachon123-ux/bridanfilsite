@@ -13,6 +13,21 @@
     <form action="/user/delete/{{ user.user_id }}" method="post">
         {% csrf_token %}
 
+        <div class="flex justify-center mb-4">
+
+            {% if user.profile_picture %}
+        <img 
+            src="{{ user.profile_picture.url }}"
+            class="w-24 h-24 rounded-full object-cover border-4 border-gray-700"
+        >
+            {% else %}
+        <div class="w-24 h-24 rounded-full bg-gray-600 flex items-center justify-center text-white">
+            N/A
+        </div>
+            {% endif %}
+
+        </div>
+
         <p class="text-white mb-4">
             Are you sure you want to delete:
             <strong>{{ user.full_name}}</strong>?

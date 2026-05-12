@@ -2,6 +2,9 @@ from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from django.contrib import messages
 from .models import Genders
+from django.core.paginator import Paginator
+
+
 
 def gender_list(request):
     try:
@@ -67,36 +70,44 @@ def delete_gender(request, gender_id):
     
 from .models import Genders
 
-def add_user(request):
-    genders = Genders.objects.all()
 
-    if request.method == 'POST':
-        # your save logic here
-        pass
-
-    return render(request, 'user/AddUser.html', {'genders': genders})
-
-# ... existing imports ...
-from .models import Genders, Users 
+from django.core.paginator import Paginator
+from django.db.models import Q
 
 def user_list(request):
-    # Fetch all users from the database
-    users = Users.objects.select_related('gender')
-    
-    # Pass the users to the template via the context dictionary
-    return render(request, 'user/UsersList.html', {'users': users})
 
+    query = request.GET.get('search', '')
+
+    if query:
+        users = Users.objects.select_related('gender').filter(
+            Q(full_name__icontains=query) |
+            Q(username__icontains=query) |
+            Q(email__icontains=query)
+        )
+    else:
+        users = Users.objects.select_related('gender').all()
+
+    paginator = Paginator(users, 15)
+
+    page_number = request.GET.get('page')
+
+    page_obj = paginator.get_page(page_number)
+
+    return render(request, 'user/UsersList.html', {
+        'users': page_obj,
+        'page_obj': page_obj,
+        'query': query
+    })
     
 from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.contrib.auth.hashers import make_password
-from .models import Genders, Users # Ensure your User model is imported
+from .models import Genders, Users
 
 def add_user(request):
     genders = Genders.objects.all()
 
     if request.method == 'POST':
-        # 1. Collect data from AddUser.html input 'name' attributes
         full_name = request.POST.get('full_name')
         gender_id = request.POST.get('gender')
         birth_date = request.POST.get('birth_date')
@@ -106,14 +117,25 @@ def add_user(request):
         username = request.POST.get('username')
         password = request.POST.get('password')
         confirm_password = request.POST.get('confirm_password')
+        profile_pic = request.FILES.get('profile_picture')
 
-        # 2. Basic Validation (Optional but recommended)
+        if not contact_number.isdigit():
+            messages.error(request, 'Contact number must contain numbers only.')
+            return render(request, 'user/AddUser.html', {'genders': genders})
+
+        if Users.objects.filter(username=username).exists():
+            messages.error(request, 'Username already exists!')
+            return render(request, 'user/AddUser.html', {'genders': genders})
+        
+        if len(password) < 8:
+            messages.error(request, 'Password must be at least 8 characters.')
+            return render(request, 'user/AddUser.html', {'genders': genders})
+
         if password != confirm_password:
             messages.error(request, "Passwords do not match!")
             return render(request, 'user/AddUser.html', {'genders': genders})
 
         try:
-            # 3. Save to Database
             gender_instance = Genders.objects.get(gender_id=gender_id)
             
             Users.objects.create(
@@ -124,13 +146,12 @@ def add_user(request):
                 contact_number=contact_number,
                 email=email,
                 username=username,
-                password=make_password(password) # Always hash passwords
+                password=make_password(password),
+                profile_picture=profile_pic
             )
 
-            # 4. Trigger the Alert
             messages.success(request, 'User added successfully!')
             
-            # 5. Redirect to the list
             return redirect('/user/list')
 
         except Exception as e:
@@ -167,13 +188,20 @@ def edit_user(request, user_id):
     
     if request.method == 'POST':
         try:
-            new_name = request.POST.get('full_name') 
-            user_data.full_name = new_name 
+            user_data.full_name = request.POST.get('full_name')
+
+            profile_pic = request.FILES.get('profile_picture')
+
+            if profile_pic:
+                user_data.profile_picture = profile_pic
+
             user_data.save()
+
             messages.success(request, 'User updated successfully!')
             return redirect('/user/list')
-        
+
         except Exception as e:
             return HttpResponse(f'Error occurred during update: {e}')
-    
+
     return render(request, 'user/EditUser.html', {'user': user_data})
+

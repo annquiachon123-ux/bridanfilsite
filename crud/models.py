@@ -1,7 +1,5 @@
 from django.db import models
 
-# Create your models here.
-
 class Genders(models.Model):
     class Meta:
         db_table = 'tbl_genders'
@@ -26,3 +24,6 @@ class Users(models.Model):
     password = models.CharField(max_length=255, blank=False) # password VARCHAR(255) NOT NULL
     created_at = models.DateTimeField(auto_now_add=True) # created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
     updated_at = models.DateTimeField(auto_now=True) # updated_at TIEMSTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    profile_picture = models.ImageField(upload_to='profile_pics/', null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
